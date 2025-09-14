@@ -1,9 +1,7 @@
 let humanScore = 0
 let computerScore = 0
 
-const computerSelection = getComputerChoice()
-const humanSelection = getHumanChoice()
-console.log(playRound(humanSelection, computerSelection))
+playGame()
 
 
 function getComputerChoice() {
@@ -26,7 +24,7 @@ function getHumanChoice() {
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase()
     computerChoice = computerChoice.toLowerCase()
-    console.log(humanChoice, computerChoice)
+    console.log("Your choice: " + humanChoice + ", computer choice: " + computerChoice)
     if (humanChoice === computerChoice) {
         console.log("Its a draw")
     } else if ((humanChoice === "rock" && computerChoice === "scissors")
@@ -38,5 +36,14 @@ function playRound(humanChoice, computerChoice) {
     } else {
         console.log("Computer won")
         computerChoice++
+    }
+}
+
+function playGame() {
+    for (let index = 0; index < 5; index++) {
+        const computerSelection = getComputerChoice()
+        const humanSelection = getHumanChoice()
+        
+        playRound(humanSelection, computerSelection)
     }
 }
