@@ -1,4 +1,5 @@
 console.log(getComputerChoice())
+console.log(getHumanChoice())
 
 function getComputerChoice() {
     let randomNumber = parseInt(Math.random() * 3 + 1)
@@ -10,4 +11,9 @@ function getComputerChoice() {
         default:
             return "scissors"
     }
+}
+
+function getHumanChoice() {
+    let choice = prompt("Enter rock, paper or scissor:")
+    return choice
 }
