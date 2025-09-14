@@ -40,9 +40,10 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame() {
+    let computerSelection, humanSelection
     for (let index = 0; index < 5; index++) {
-        const computerSelection = getComputerChoice()
-        const humanSelection = getHumanChoice()
+        computerSelection = getComputerChoice()
+        humanSelection = getHumanChoice()
         
         playRound(humanSelection, computerSelection)
     }
