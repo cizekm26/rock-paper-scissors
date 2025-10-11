@@ -1,7 +1,24 @@
-let humanScore = 0
-let computerScore = 0
+let humanScore = 0;
+let computerScore = 0;
+const buttons = document.querySelector('#buttons');
+const results = document.querySelector('#results');
 
-playGame()
+buttons.addEventListener('click', (event) => {
+    let target = event.target;
+    if(target.tagName === 'BUTTON'){
+        let playerSelection = target.id;
+        let computerSelection = getComputerChoice();
+        playRound(playerSelection, computerSelection);
+        
+        if(humanScore >= 5 || computerScore >= 5) {
+            results.innerText += "Final score: human " + humanScore + ", computer " + computerScore + "\n";
+            let winner = (humanScore >= computerScore) ? "human" : "computer";
+            results.innerText += "And the winner is " + winner;
+            humanScore = 0;
+            computerScore = 0;
+        }
+    }
+})
 
 
 function getComputerChoice() {
@@ -16,35 +33,22 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    let choice = prompt("Enter rock, paper or scissor:")
-    return choice
-}
-
 function playRound(humanChoice, computerChoice) {
+    results.innerText = "";
     humanChoice = humanChoice.toLowerCase()
     computerChoice = computerChoice.toLowerCase()
-    console.log("Your choice: " + humanChoice + ", computer choice: " + computerChoice)
+    results.innerText += "Your choice: " + humanChoice + ", computer choice: " + computerChoice + "\n";
     if (humanChoice === computerChoice) {
-        console.log("Its a draw")
+        results.innerText += "Its a draw\n";
     } else if ((humanChoice === "rock" && computerChoice === "scissors")
         || (humanChoice === "scissors" && computerChoice === "paper")
         || (humanChoice === "paper" && computerChoice === "rock")
     ) {
-        console.log("You won")
-        humanChoice++;
+        results.innerText += "You won\n";
+        humanScore++;
     } else {
-        console.log("Computer won")
-        computerChoice++
+        results.innerText += "Computer won\n";
+        computerScore++
     }
-}
 
-function playGame() {
-    let computerSelection, humanSelection
-    for (let index = 0; index < 5; index++) {
-        computerSelection = getComputerChoice()
-        humanSelection = getHumanChoice()
-        
-        playRound(humanSelection, computerSelection)
-    }
 }
